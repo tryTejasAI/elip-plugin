@@ -1,0 +1,10 @@
+{
+  "name": "elip",
+  "version": "0.1.0",
+  "description": "Elip for Claude: job search, resume review and tailoring, and hiring pipeline work through the Elip MCP connector.",
+  "author": { "name": "Elip" },
+  "homepage": "https://tryelip.ai",
+  "repository": "https://github.com/tryTejasAI/elip-plugin",
+  "license": "MIT",
+  "keywords": ["jobs", "job-search", "resume", "internships", "hiring", "recruiting", "career", "elip"]
+}
