@@ -1,8 +1,8 @@
 # Elip
 
-Your AI career and hiring agent — across **Antigravity**, **Claude Code**, **Claude Desktop**, and **Cursor**.
+Your AI career and hiring operating layer — across **Antigravity**, **Claude Code**, **Claude Desktop**, and **Cursor**.
 
-This plugin connects your AI workspace to [Elip](https://tryelip.ai) via its hosted MCP connector (`https://mcp.tryelip.ai/mcp`) so you can run your job search, tailor resumes, or manage your hiring pipeline without switching tabs.
+[Elip](https://tryelip.ai) connects job seekers, hiring teams, and AI workspaces over a single hosted MCP connector (`https://mcp.tryelip.ai/mcp`) backed by shared memory and live email/web execution. Track applications, tailor resumes, manage hiring pipelines, and continue live Elip threads without leaving your editor.
 
 ---
 
@@ -54,9 +54,9 @@ https://mcp.tryelip.ai/mcp
 
 | Group | Command | Focus |
 | :--- | :--- | :--- |
-| **Core** | `/elip` | Check what's waiting on Elip, route status, or act across your account. |
-| | `/elip-status` | Get live hiring role status or job application status in one call. |
-| | `/elip-inbox` | Check waiting Elip email threads, pending decisions, and reply to Elip. |
+| **Core** | `/elip` | Auto-detect role and route status, inbox threads, or account actions. |
+| | `/elip-status` | Live status split into `needs_you` vs waiting on others (`list_roles` -> `get_role_status` or `get_candidate_status`). |
+| | `/elip-inbox` | Scoped waiting threads (`opening_id`, `thread_ref`, `limit`), held decisions, and thread replies. |
 | **Job Seekers** | `/elip-jobs` | Search matched jobs & internships, inspect roles, and save or pass. |
 | | `/elip-applications` | Track applications, log interviews, update stages, or withdraw. |
 | | `/elip-resume` | Review, tailor, edit, upload, or export your Elip resumes as PDF. |
@@ -71,7 +71,7 @@ https://mcp.tryelip.ai/mcp
 This plugin ships two minimal pieces:
 
 1. **`.mcp.json`** — connects directly to Elip's remote HTTP + OAuth MCP server at `https://mcp.tryelip.ai/mcp`.
-2. **`skills/`** — ultra-lean slash commands with token-optimized role scoping: commands auto-detect recruiter vs. candidate mode from your visible MCP tools, call direct read tools immediately for quick status checks, and load topic-scoped server guidance (`get_skill(topic=...)`) on demand for mutations or complex parameters.
+2. **`skills/`** — lean, role-aware slash commands built for full agent agency and low token overhead: OAuth scopes `tools/list` and tool calls to recruiter vs. candidate access, high-frequency reads use typed tools (`list_roles`, `get_role_status`, `get_role_pipeline`, `get_person`, `get_candidate_status`) with compact non-null projections, and complex mutations load topic-scoped docs (`get_skill(topic=...)`) on demand.
 
 ---
 
