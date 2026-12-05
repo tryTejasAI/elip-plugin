@@ -50,14 +50,19 @@ https://mcp.tryelip.ai/mcp
 
 ---
 
-## Slash Commands
+## Commands
 
-| Command | Focus |
-| :--- | :--- |
-| `/elip` | Check what's waiting on Elip, ask Elip anything, or update your profile & setup. |
-| `/elip-jobs` | Search jobs & internships, review matched decks, save roles, and track applications. |
-| `/elip-resume` | Review, tailor, edit, upload, or export your Elip resumes as PDF. |
-| `/elip-hiring` | Manage open roles, review candidates, run searches, and send intros in your hiring pipeline. |
+| Group | Command | Focus |
+| :--- | :--- | :--- |
+| **Core** | `/elip` | Check what's waiting on Elip, route status, or act across your account. |
+| | `/elip-status` | Get live hiring role status or job application status in one call. |
+| | `/elip-inbox` | Check waiting Elip email threads, pending decisions, and reply to Elip. |
+| **Job Seekers** | `/elip-jobs` | Search matched jobs & internships, inspect roles, and save or pass. |
+| | `/elip-applications` | Track applications, log interviews, update stages, or withdraw. |
+| | `/elip-resume` | Review, tailor, edit, upload, or export your Elip resumes as PDF. |
+| | `/elip-profile` | View or update your Elip profile, search preferences, and account setup. |
+| **Hirers & Recruiters** | `/elip-hiring` | Manage hiring roles, edit briefs, run searches, and configure digest delivery. |
+| | `/elip-candidates` | Review candidates, move pipeline stages, save notes, schedule rounds, and send intros. |
 
 ---
 
@@ -66,7 +71,7 @@ https://mcp.tryelip.ai/mcp
 This plugin ships two minimal pieces:
 
 1. **`.mcp.json`** — connects directly to Elip's remote HTTP + OAuth MCP server at `https://mcp.tryelip.ai/mcp`.
-2. **`skills/`** — lightweight slash-command skills that instruct your agent to fetch Elip's live usage guide (`get_skill`) before running any Elip tool, keeping tool schemas and guidance in sync with the server without plugin updates going stale.
+2. **`skills/`** — ultra-lean slash commands with token-optimized role scoping: commands auto-detect recruiter vs. candidate mode from your visible MCP tools, call direct read tools immediately for quick status checks, and load topic-scoped server guidance (`get_skill(topic=...)`) on demand for mutations or complex parameters.
 
 ---
 

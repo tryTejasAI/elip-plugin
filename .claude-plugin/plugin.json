@@ -1,6 +1,6 @@
 {
   "name": "elip",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "AI job search, resume tailoring, and hiring pipeline workflows via the Elip MCP connector.",
   "author": {
     "name": "Elip"

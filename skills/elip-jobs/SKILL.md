@@ -1,8 +1,9 @@
 ---
 name: elip-jobs
-description: Search jobs & internships, review matched decks, save roles, and track applications.
+description: Search matched jobs & internships, inspect roles, and save or pass.
 ---
 
-Focus this task on Elip job search, matched decks, saved roles, and application tracking for the signed-in user.
+Focus on job discovery, matched decks, and saving or passing roles for the signed-in candidate.
 
-Before calling any Elip tool, fetch the live usage guide with `get_skill` and follow it. The server guide is the source of truth; nothing here overrides it.
+- Use `ask_elip` to search or refine matches, `elip_read(action="inbox"|"deck"|"saved_jobs")` for decks/lists, `get_job_details` for role specifics (include `deck_code` for deck roles), and `elip_act(action="swipe_job")` to save or pass.
+- Fetch `get_skill(topic="jobs")` first if unsure of parameters.

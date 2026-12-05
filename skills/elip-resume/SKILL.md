@@ -3,6 +3,8 @@ name: elip-resume
 description: Review, tailor, edit, upload, or export your Elip resumes as PDF.
 ---
 
-Focus this task on reviewing, editing, tailoring, uploading, or exporting resumes on Elip for the signed-in user.
+Focus on managing, tailoring, and exporting resumes on Elip for the signed-in candidate.
 
-Before calling any Elip tool, fetch the live usage guide with `get_skill` and follow it. The server guide is the source of truth; nothing here overrides it.
+- Use `list_resumes` and `get_my_resume` to inspect stored resumes and revisions, `update_resume` to tailor named sections without fabricating facts, `export_resume_pdf` to compile a PDF, and `get_resume_upload_link` when no resume is on file.
+- Always confirm before `elip_irreversible(action="delete_resume")`.
+- Call `get_skill(topic="resume")` if needed.
