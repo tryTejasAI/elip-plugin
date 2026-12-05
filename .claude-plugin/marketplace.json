@@ -1,12 +1,12 @@
 {
   "name": "elip",
-  "description": "Elip plugins for Claude",
+  "description": "Official Elip plugin for job search, resume tailoring, and hiring pipeline workflows",
   "owner": { "name": "Elip" },
   "plugins": [
     {
       "name": "elip",
       "source": "./",
-      "description": "Job search, resumes and hiring through the Elip MCP connector"
+      "description": "AI job search, resume tailoring, and hiring pipeline workflows via the Elip MCP connector"
     }
   ]
 }

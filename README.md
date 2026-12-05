@@ -1,8 +1,8 @@
 # Elip
 
-Your AI career and hiring agent — inside **Claude Code**, **Claude Desktop**, and **Claude Cowork**.
+Your AI career and hiring agent — across **Antigravity**, **Claude Code**, **Claude Desktop**, and **Cursor**.
 
-This plugin connects Claude to [Elip](https://tryelip.ai) via its hosted MCP connector (`https://mcp.tryelip.ai/mcp`) so you can run your job search, tailor resumes, or manage your hiring pipeline without switching tabs.
+This plugin connects your AI workspace to [Elip](https://tryelip.ai) via its hosted MCP connector (`https://mcp.tryelip.ai/mcp`) so you can run your job search, tailor resumes, or manage your hiring pipeline without switching tabs.
 
 ---
 
@@ -50,12 +50,23 @@ https://mcp.tryelip.ai/mcp
 
 ---
 
+## Slash Commands
+
+| Command | Focus |
+| :--- | :--- |
+| `/elip` | Check what's waiting on Elip, ask Elip anything, or update your profile & setup. |
+| `/elip-jobs` | Search jobs & internships, review matched decks, save roles, and track applications. |
+| `/elip-resume` | Review, tailor, edit, upload, or export your Elip resumes as PDF. |
+| `/elip-hiring` | Manage open roles, review candidates, run searches, and send intros in your hiring pipeline. |
+
+---
+
 ## How It Works
 
 This plugin ships two minimal pieces:
 
 1. **`.mcp.json`** — connects directly to Elip's remote HTTP + OAuth MCP server at `https://mcp.tryelip.ai/mcp`.
-2. **`skills/elip/SKILL.md`** — instructs Claude to fetch Elip's live usage guide (`get_skill`) before running any Elip tool, keeping tool schemas and guidance in sync with the server without plugin updates going stale.
+2. **`skills/`** — lightweight slash-command skills that instruct your agent to fetch Elip's live usage guide (`get_skill`) before running any Elip tool, keeping tool schemas and guidance in sync with the server without plugin updates going stale.
 
 ---
 
