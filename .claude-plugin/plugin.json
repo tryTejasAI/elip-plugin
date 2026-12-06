@@ -1,7 +1,7 @@
 {
   "name": "elip",
-  "version": "0.2.0",
-  "description": "AI job search, resume tailoring, and hiring pipeline workflows via the Elip MCP connector.",
+  "version": "0.3.0",
+  "description": "Elip AI career and hiring operating layer for Antigravity, Claude, and Cursor — shared memory and live execution across job search, resume tailoring, hiring pipelines, and email threads.",
   "author": {
     "name": "Elip"
   },
@@ -10,13 +10,16 @@
   "license": "MIT",
   "privacyPolicyUrl": "https://tryelip.ai/privacy",
   "keywords": [
+    "elip",
+    "mcp",
+    "ai-agent",
     "jobs",
     "job-search",
     "resume",
     "internships",
     "hiring",
     "recruiting",
-    "career",
-    "elip"
+    "talent",
+    "career"
   ]
 }

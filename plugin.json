@@ -1,8 +1,8 @@
 {
   "name": "elip",
   "displayName": "Elip",
-  "version": "0.2.0",
-  "description": "AI job search, resume tailoring, and hiring pipeline workflows via the Elip MCP connector.",
+  "version": "0.3.0",
+  "description": "Elip AI career and hiring operating layer for Antigravity, Claude, and Cursor — shared memory and live execution across job search, resume tailoring, hiring pipelines, and email threads.",
   "logo": "assets/logo.png",
   "author": {
     "name": "Elip"
@@ -10,8 +10,8 @@
   "homepage": "https://tryelip.ai",
   "repository": "https://github.com/tryTejasAI/elip-plugin",
   "suggestedPrompts": [
-    "Check my Elip profile and default resume, then find roles matching my experience",
-    "Tailor a new version of my resume for a saved role and export a PDF",
-    "Check what's waiting on my Elip threads and review open candidates"
+    "Check my live Elip status — what needs my action vs. what's waiting on others",
+    "Find roles matching my background, inspect the top match, and tailor a resume PDF",
+    "Review my open hiring roles, active candidates, and pending intros or follow-ups"
   ]
 }
