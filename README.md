@@ -47,6 +47,7 @@ https://mcp.tryelip.ai/mcp
    - *"Pull the full details for that role and tailor a new version of my resume for it, then export a PDF."*
    - *"Show open candidates on my Senior Backend Engineer role, move the top match to saved, and add my interview notes."*
    - *"Check what's waiting on my Elip threads and ask Elip to follow up with Bob on his notice period."*
+3. **Refresh after server updates:** If your client still shows older tools or schemas after an Elip deployment, reconnect or reload the `elip` MCP connector (for example `/mcp` reconnect in Claude Code, or reload MCP servers in Cursor/Antigravity).
 
 ---
 
