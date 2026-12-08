@@ -6,5 +6,6 @@ description: Track applications, log interviews, update stages, or withdraw.
 Focus on tracking and updating job applications for the signed-in candidate.
 
 - Use `get_candidate_status` or `my_applications` (`include_closed=true` only if asked) for overview, `elip_read(action="application"|"call_feedback")` for details, and `elip_act` to add, confirm, move, or update applications.
-- Always confirm before `elip_irreversible` (`withdraw`, `delete_application`).
+- A role's own apply form: `elip_read(action="job_application")` reads it; `elip_act` `save_application_draft` and `upload_application_file` save answers and files; `submit_application` (`elip_irreversible`) sends it once and is the candidate's consent.
+- Always confirm before `elip_irreversible` (`withdraw`, `delete_application`, `submit_application`).
 - Call `get_skill(topic="applications")` if parameter shapes are needed.
