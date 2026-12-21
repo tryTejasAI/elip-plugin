@@ -2,7 +2,7 @@
 
 Your AI career and hiring operating layer — across **Antigravity**, **Claude Code**, **Claude Desktop**, and **Cursor**.
 
-[Elip](https://tryelip.ai) connects job seekers, hiring teams, and AI workspaces over a single hosted MCP connector (`https://mcp.tryelip.ai/mcp`) backed by shared memory and live email/web execution. Track applications, tailor resumes, manage hiring pipelines, and continue live Elip threads without leaving your editor.
+[Elip](https://tryelip.ai) connects job seekers, hiring teams, and AI workspaces over two hosted MCP connectors, Elip for Jobs and Elip for Hiring, backed by shared memory and live email/web execution. Track applications, tailor resumes, manage hiring pipelines, and continue live Elip threads without leaving your editor.
 
 ---
 
@@ -20,72 +20,14 @@ Your AI career and hiring operating layer — across **Antigravity**, **Claude C
 
 ---
 
-## Two plugins: jobs and hiring
+## Two connectors: Elip for Jobs and Elip for Hiring
 
-Elip ships separate Claude Code plugins, each connected to its own MCP connector. Install the one that matches your Elip account:
+Install the one that matches your Elip account. An account of the other kind is refused at sign-in with a link to the right connector.
 
-| You are | Install | Connector |
-| :--- | :--- | :--- |
-| A job seeker | `/plugin install elip-jobs@elip` | `https://jobs.mcp.tryelip.ai/mcp` |
-| On a hiring team | `/plugin install elip-hiring@elip` | `https://hiring.mcp.tryelip.ai/mcp` |
+- **Job seekers — Elip for Jobs:** `/plugin install elip-jobs@elip`, or add the remote MCP connector `https://mcp.tryelip.ai/mcp`. Details: [`plugins/elip-jobs`](./plugins/elip-jobs/README.md).
+- **Hiring teams — Elip for Hiring:** `/plugin install elip-hiring@elip`, or add the remote MCP connector `https://hiring.mcp.tryelip.ai/mcp`. Details: [`plugins/elip-hiring`](./plugins/elip-hiring/README.md).
 
-An account of the other kind is refused at sign-in with a link to the right connector. Plugin details: [`plugins/elip-jobs`](./plugins/elip-jobs/README.md), [`plugins/elip-hiring`](./plugins/elip-hiring/README.md). The combined `elip` plugin below stays listed until the original connector is retired; new installs should use the two plugins above.
-
----
-
-## Installation (legacy combined plugin)
-
-### Claude Code / Claude Cowork (Plugin)
-
-```text
-/plugin marketplace add tryTejasAI/elip-plugin
-/plugin install elip@elip
-```
-
-### Claude Desktop / Custom MCP Clients
-
-Add **Elip** as a remote HTTP MCP connector pointing to:
-
-```text
-https://mcp.tryelip.ai/mcp
-```
-
----
-
-## Quick Start
-
-1. **Sign in via OAuth:** The first time Claude uses an Elip tool, it will prompt you to authorize access in your browser. If it does not start automatically in Claude Code, run `/mcp`, select `elip`, and sign in.
-2. **Ask naturally:**
-   - *"Check my Elip profile and default resume, then find backend engineering roles matching my experience."*
-   - *"Pull the full details for that role and tailor a new version of my resume for it, then export a PDF."*
-   - *"Show open candidates on my Senior Backend Engineer role, move the top match to saved, and add my interview notes."*
-   - *"Check what's waiting on my Elip threads and ask Elip to follow up with Bob on his notice period."*
-3. **Refresh after server updates:** If your client still shows older tools or schemas after an Elip deployment, reconnect or reload the `elip` MCP connector (for example `/mcp` reconnect in Claude Code, or reload MCP servers in Cursor/Antigravity).
-
----
-
-## Commands
-
-| Group | Command | Focus |
-| :--- | :--- | :--- |
-| **Core** | `/elip` | Auto-detect role and route status, inbox threads, or account actions. |
-| | `/elip-status` | Live status split into `needs_you` vs waiting on others (`list_roles` -> `get_role_status` or `get_candidate_status`). |
-| | `/elip-inbox` | Scoped waiting threads (`opening_id`, `thread_ref`, `limit`), held decisions, and thread replies. |
-| **Job Seekers** | `/elip-jobs` | Search matched jobs & internships, inspect roles, and save or pass. |
-| | `/elip-applications` | Track applications, log interviews, update stages, or withdraw. |
-| | `/elip-resume` | Review, tailor, edit, upload, or export your Elip resumes as PDF. |
-| | `/elip-profile` | View or update your Elip profile, search preferences, and account setup. |
-| **Hirers & Recruiters** | `/elip-hiring` | Manage hiring roles, edit briefs, run searches, and configure digest delivery. |
-| | `/elip-candidates` | Review candidates, move pipeline stages, save notes, schedule rounds, and send intros. |
-
----
-
-## How It Works
-
-This plugin ships two minimal pieces:
-
-1. **`.mcp.json`** — connects directly to Elip's remote HTTP + OAuth MCP server at `https://mcp.tryelip.ai/mcp`.
-2. **`skills/`** — lean, role-aware slash commands built for full agent agency and low token overhead: OAuth scopes `tools/list` and tool calls to recruiter vs. candidate access, high-frequency reads use typed tools (`list_roles`, `get_role_status`, `get_role_pipeline`, `get_person`, `get_candidate_status`) with compact non-null projections, and complex mutations load topic-scoped docs (`get_skill(topic=...)`) on demand.
+In Claude Code, add the marketplace first: `/plugin marketplace add tryTejasAI/elip-plugin`. The first Elip tool call opens sign-in in your browser; if it does not, run `/mcp`, pick the connector and sign in.
 
 ---
 

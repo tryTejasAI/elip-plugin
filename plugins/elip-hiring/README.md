@@ -1,4 +1,4 @@
-# Elip for hiring teams
+# Elip for Hiring
 
 Claude Code plugin for the Elip **hiring** connector (`https://hiring.mcp.tryelip.ai/mcp`, server name `elip-hiring`). Sign in with a recruiter Elip account.
 

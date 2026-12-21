@@ -1,6 +1,6 @@
-# Elip for job seekers
+# Elip for Jobs
 
-Claude Code plugin for the Elip **jobs** connector (`https://jobs.mcp.tryelip.ai/mcp`, server name `elip-jobs`). Sign in with a job-seeker Elip account.
+Claude Code plugin for the Elip **jobs** connector (`https://mcp.tryelip.ai/mcp`, server name `elip-jobs`). Sign in with a job-seeker Elip account.
 
 ```text
 /plugin marketplace add tryTejasAI/elip-plugin
