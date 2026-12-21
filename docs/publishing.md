@@ -31,7 +31,7 @@ The name `ai.tryelip/...` is reverse-DNS of `tryelip.ai`, so you prove you own t
    - value: `v=MCPv1; k=ed25519; p=<base64 public key from step 3>`
    The registry ignores records under selectors such as `_mcp-auth.tryelip.ai`.
 5. Check it resolved: `dig TXT tryelip.ai +short`
-6. Get the private key as hex for login:
+6. Get the private key (32-byte seed) as hex for login. The official docs say only "hex-encoded private key"; these two openssl one-liners (steps 3 and 6) were run locally and give a 44-char base64 key and a 64-char hex seed, but the docs do not spell them out, so if login rejects the key, run `mcp-publisher login dns --help`:
    `openssl pkey -in key.pem -noout -text | grep -A3 priv: | tail -n +2 | tr -d ' :\n'`
 7. Log in:
    `MCP_PRIVATE_KEY="<hex from step 6>" mcp-publisher login dns --domain tryelip.ai`
