@@ -1,7 +1,7 @@
 {
-  "mcpServers": {
-    "elip": {
-      "url": "https://mcp.tryelip.ai/mcp"
+    "mcpServers": {
+        "elip-jobs": {
+            "url": "https://mcp.tryelip.ai/mcp"
+        }
     }
-  }
 }

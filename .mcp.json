@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "elip": {
-      "type": "http",
-      "url": "https://mcp.tryelip.ai/mcp"
-    }
-  }
-}
