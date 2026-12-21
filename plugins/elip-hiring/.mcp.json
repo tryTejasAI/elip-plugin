@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "elip-hiring": {
+      "type": "http",
+      "url": "https://hiring.mcp.tryelip.ai/mcp"
+    }
+  }
+}

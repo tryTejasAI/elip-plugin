@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "elip-jobs": {
+      "type": "http",
+      "url": "https://jobs.mcp.tryelip.ai/mcp"
+    }
+  }
+}

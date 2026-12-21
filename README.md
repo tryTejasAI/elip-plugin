@@ -20,7 +20,20 @@ Your AI career and hiring operating layer — across **Antigravity**, **Claude C
 
 ---
 
-## Installation
+## Two plugins: jobs and hiring
+
+Elip ships separate Claude Code plugins, each connected to its own MCP connector. Install the one that matches your Elip account:
+
+| You are | Install | Connector |
+| :--- | :--- | :--- |
+| A job seeker | `/plugin install elip-jobs@elip` | `https://jobs.mcp.tryelip.ai/mcp` |
+| On a hiring team | `/plugin install elip-hiring@elip` | `https://hiring.mcp.tryelip.ai/mcp` |
+
+An account of the other kind is refused at sign-in with a link to the right connector. Plugin details: [`plugins/elip-jobs`](./plugins/elip-jobs/README.md), [`plugins/elip-hiring`](./plugins/elip-hiring/README.md). The combined `elip` plugin below stays listed until the original connector is retired; new installs should use the two plugins above.
+
+---
+
+## Installation (legacy combined plugin)
 
 ### Claude Code / Claude Cowork (Plugin)
 

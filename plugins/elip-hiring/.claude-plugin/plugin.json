@@ -1,0 +1,11 @@
+{
+  "name": "elip-hiring",
+  "version": "0.1.0",
+  "description": "Elip for hiring teams — roles, candidate pipelines, intros, and Elip email threads via the Elip hiring MCP connector.",
+  "author": { "name": "Elip" },
+  "homepage": "https://tryelip.ai",
+  "repository": "https://github.com/tryTejasAI/elip-plugin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://tryelip.ai/privacy",
+  "keywords": ["elip","mcp","hiring","recruiting","talent"]
+}
