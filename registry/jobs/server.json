@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.tryelip/jobs",
+  "title": "Elip for Jobs",
+  "description": "Find jobs, tailor your resume and track applications and replies with Elip, your AI career agent.",
+  "version": "1.0.0",
+  "websiteUrl": "https://tryelip.ai",
+  "repository": {
+    "url": "https://github.com/tryTejasAI/elip-plugin",
+    "source": "github",
+    "subfolder": "plugins/elip-jobs"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.tryelip.ai/mcp"
+    }
+  ]
+}

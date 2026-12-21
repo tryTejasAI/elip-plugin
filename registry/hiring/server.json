@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.tryelip/hiring",
+  "title": "Elip for Hiring",
+  "description": "Run your hiring pipeline with Elip: review roles and candidates, send intros and follow-ups by mail.",
+  "version": "1.0.0",
+  "websiteUrl": "https://tryelip.ai",
+  "repository": {
+    "url": "https://github.com/tryTejasAI/elip-plugin",
+    "source": "github",
+    "subfolder": "plugins/elip-hiring"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://hiring.mcp.tryelip.ai/mcp"
+    }
+  ]
+}
