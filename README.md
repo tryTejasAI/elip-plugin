@@ -1,11 +1,22 @@
-# Elip
+# Elip plugins
 
-Your AI career and hiring layer, in the tools you already use. [Elip](https://tryelip.ai) ships two hosted MCP connectors — pick the one that matches your Elip account (the other kind is refused at sign-in with a link to the right one).
+The official [Elip](https://tryelip.ai) plugins for Claude Code, plus the connector links for Cursor, VS Code, Claude.ai, Claude Desktop and ChatGPT. This one repo holds both of Elip's connectors. Pick the one that matches your Elip account: an account of the other kind is refused at sign-in, with a link to the right one.
 
-| | Connector URL | Install page |
-| :--- | :--- | :--- |
-| **Elip for Jobs** — job seekers | `https://mcp.tryelip.ai/mcp` | [plugins/elip-jobs](./plugins/elip-jobs/README.md) |
-| **Elip for Hiring** — hiring teams | `https://hiring.mcp.tryelip.ai/mcp` | [plugins/elip-hiring](./plugins/elip-hiring/README.md) |
+| Connector | For | Connector URL | Plugin |
+| :--- | :--- | :--- | :--- |
+| **Elip for Jobs** | job seekers | `https://mcp.tryelip.ai/mcp` | [`elip-jobs`](./plugins/elip-jobs/README.md) |
+| **Elip for Hiring** | hiring teams | `https://hiring.mcp.tryelip.ai/mcp` | [`elip-hiring`](./plugins/elip-hiring/README.md) |
+
+## What's in this repo
+
+| Path | What it is |
+| :--- | :--- |
+| `.claude-plugin/marketplace.json` | The Claude Code marketplace `elip`, listing both plugins |
+| `plugins/elip-jobs/` | The Elip for Jobs plugin: its connector (`.mcp.json`), skills and README |
+| `plugins/elip-hiring/` | The Elip for Hiring plugin: its connector (`.mcp.json`), skills and README |
+| `registry/` | The two MCP Registry entries, `ai.tryelip/jobs` and `ai.tryelip/hiring` |
+| `docs/publishing.md` | How the connectors are listed in directories and marketplaces |
+| `assets/logo.png` | The Elip logo used in directory listings |
 
 ## What you can do
 
@@ -70,6 +81,10 @@ code --add-mcp '{"name":"elip-hiring","type":"http","url":"https://hiring.mcp.tr
 #### Claude.ai, Claude Desktop, ChatGPT
 
 Add a custom connector (Settings → Connectors → Add custom connector) with the URL `https://hiring.mcp.tryelip.ai/mcp`.
+
+## Upgrading from the old `elip` plugin
+
+The single `elip` plugin has been split in two. Remove it with `/plugin uninstall elip@elip`, then install `elip-jobs` or `elip-hiring` as above.
 
 ## Sign in
 
