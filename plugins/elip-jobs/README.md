@@ -10,17 +10,11 @@ Elip connector for job seekers: `https://mcp.tryelip.ai/mcp` (server name `elip-
 
 ## Install
 
-### Claude Code (plugin)
+### Claude Code
 
 ```text
 /plugin marketplace add tryTejasAI/elip-plugin
 /plugin install elip-jobs@elip
-```
-
-### Claude Code (connector only, no plugin)
-
-```bash
-claude mcp add --transport http elip-jobs https://mcp.tryelip.ai/mcp
 ```
 
 ### Cursor

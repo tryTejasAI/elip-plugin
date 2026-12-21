@@ -23,17 +23,11 @@ Your AI career and hiring layer, in the tools you already use. [Elip](https://tr
 
 ### Elip for Jobs
 
-#### Claude Code (plugin)
+#### Claude Code
 
 ```text
 /plugin marketplace add tryTejasAI/elip-plugin
 /plugin install elip-jobs@elip
-```
-
-#### Claude Code (connector only, no plugin)
-
-```bash
-claude mcp add --transport http elip-jobs https://mcp.tryelip.ai/mcp
 ```
 
 #### Cursor
@@ -54,17 +48,11 @@ Add a custom connector (Settings → Connectors → Add custom connector) with t
 
 ### Elip for Hiring
 
-#### Claude Code (plugin)
+#### Claude Code
 
 ```text
 /plugin marketplace add tryTejasAI/elip-plugin
 /plugin install elip-hiring@elip
-```
-
-#### Claude Code (connector only, no plugin)
-
-```bash
-claude mcp add --transport http elip-hiring https://hiring.mcp.tryelip.ai/mcp
 ```
 
 #### Cursor

@@ -10,17 +10,11 @@ Elip connector for hiring teams: `https://hiring.mcp.tryelip.ai/mcp` (server nam
 
 ## Install
 
-### Claude Code (plugin)
+### Claude Code
 
 ```text
 /plugin marketplace add tryTejasAI/elip-plugin
 /plugin install elip-hiring@elip
-```
-
-### Claude Code (connector only, no plugin)
-
-```bash
-claude mcp add --transport http elip-hiring https://hiring.mcp.tryelip.ai/mcp
 ```
 
 ### Cursor
