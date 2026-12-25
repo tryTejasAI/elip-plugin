@@ -8,8 +8,8 @@ Two remote MCP servers (streamable HTTP, OAuth 2.1 with dynamic client registrat
 Checked against the live docs on 2026-12-21. Nothing here has been submitted or published.
 
 Before anything: both URLs must answer an unauthenticated `POST /mcp` with `401` and a
-`WWW-Authenticate: Bearer resource_metadata=...` header. On 2026-12-21 the Jobs URL did;
-`hiring.mcp.tryelip.ai` returned no response at all, so it is not deployed yet. Do not submit Hiring until it is.
+`WWW-Authenticate: Bearer resource_metadata=...` header. On 2026-12-25 both did.
+This only shows the hosts are up: test sign-in and the tools on each before submitting.
 
 ## a. Official MCP Registry
 
@@ -131,9 +131,9 @@ Cited from the review-criteria page and the directory policy (§ numbers are the
 
 ### Cursor
 
-Sources: https://cursor.com/marketplace (its Publish button links to https://cursor.com/marketplace/publish), https://cursor.com/docs/plugins. The docs URL redirected to an unrelated host when fetched, so read it in your browser. Cursor's own submission requirements were not retrievable; the details below are from the page links and forum reports and need a check on the form.
+Sources: https://cursor.com/marketplace/publish and the plugins reference, https://cursor.com/docs/reference/plugins (on 2026-12-25 it redirects to `docs.grok.com`, which still documents `.cursor-plugin/` and links back to the Cursor publish page).
 
-1. Cursor ships plugins, not bare servers. The manifest Cursor expects is `.cursor-plugin/plugin.json` in each plugin, plus `.cursor-plugin/marketplace.json` at the root for a multi-plugin repo like this one. Neither exists yet: add them before submitting.
+1. Cursor ships plugins, not bare servers. The manifest Cursor expects is `.cursor-plugin/plugin.json` in each plugin, plus `.cursor-plugin/marketplace.json` at the root for a multi-plugin repo like this one. Both are in this repo. Cursor looks for `mcp.json` by default, so each `plugin.json` sets `mcpServers` to our `./.mcp.json`. Keep `version` in step with `.claude-plugin/plugin.json`.
 2. Test locally from `~/.cursor/plugins/local`.
 3. Submit at https://cursor.com/marketplace/publish (repo URL, plugin name). Review is manual and, per forum reports, can take weeks with no status page.
 4. Community alternative: https://cursor.directory ("Submit a Plugin"), listed by staff on the forum as the usual route for most plugins.
