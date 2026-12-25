@@ -1,0 +1,22 @@
+{
+  "name": "elip-jobs",
+  "version": "0.1.0",
+  "description": "Elip for Jobs — job search, resume tailoring, applications, and Elip email threads via the Elip for Jobs MCP connector.",
+  "author": {
+    "name": "Elip"
+  },
+  "homepage": "https://tryelip.ai",
+  "repository": "https://github.com/tryTejasAI/elip-plugin",
+  "license": "MIT",
+  "keywords": [
+    "elip",
+    "mcp",
+    "jobs",
+    "job-search",
+    "resume",
+    "internships",
+    "career"
+  ],
+  "logo": ".claude-plugin/icon.png",
+  "mcpServers": "./.mcp.json"
+}

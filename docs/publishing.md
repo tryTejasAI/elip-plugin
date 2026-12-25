@@ -131,9 +131,9 @@ Cited from the review-criteria page and the directory policy (§ numbers are the
 
 ### Cursor
 
-Sources: https://cursor.com/marketplace (its Publish button links to https://cursor.com/marketplace/publish), https://cursor.com/docs/plugins. The docs URL redirected to an unrelated host when fetched, so read it in your browser. Cursor's own submission requirements were not retrievable; the details below are from the page links and forum reports and need a check on the form.
+Sources: https://cursor.com/marketplace/publish and https://cursor.com/docs/reference/plugins.
 
-1. Cursor ships plugins, not bare servers. The manifest Cursor expects is `.cursor-plugin/plugin.json` in each plugin, plus `.cursor-plugin/marketplace.json` at the root for a multi-plugin repo like this one. Neither exists yet: add them before submitting.
+1. Cursor ships plugins, not bare servers. The manifest Cursor expects is `.cursor-plugin/plugin.json` in each plugin, plus `.cursor-plugin/marketplace.json` at the root for a multi-plugin repo like this one. Both are in this repo. Cursor looks for `mcp.json` by default, so each `plugin.json` sets `mcpServers` to our `./.mcp.json`. Keep `version` in step with `.claude-plugin/plugin.json`. Installing the plugin loads the skills; the README deeplink still adds only the connector.
 2. Test locally from `~/.cursor/plugins/local`.
 3. Submit at https://cursor.com/marketplace/publish (repo URL, plugin name). Review is manual and, per forum reports, can take weeks with no status page.
 4. Community alternative: https://cursor.directory ("Submit a Plugin"), listed by staff on the forum as the usual route for most plugins.

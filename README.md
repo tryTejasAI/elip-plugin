@@ -1,6 +1,6 @@
 # Elip plugins
 
-The official [Elip](https://tryelip.ai) plugins for Claude Code, plus the connector links for Cursor, VS Code, Claude.ai, Claude Desktop and ChatGPT. This one repo holds both of Elip's connectors. Pick the one that matches your Elip account: an account of the other kind is refused at sign-in, with a link to the right one.
+The official [Elip](https://tryelip.ai) plugins for Claude Code and Cursor, plus the connector links for VS Code, Claude.ai, Claude Desktop, ChatGPT and Hermes Agent. This one repo holds both of Elip's connectors. Pick the one that matches your Elip account: an account of the other kind is refused at sign-in, with a link to the right one.
 
 | Connector | For | Connector URL | Plugin |
 | :--- | :--- | :--- | :--- |
@@ -12,6 +12,7 @@ The official [Elip](https://tryelip.ai) plugins for Claude Code, plus the connec
 | Path | What it is |
 | :--- | :--- |
 | `.claude-plugin/marketplace.json` | The Claude Code marketplace `elip`, listing both plugins |
+| `.cursor-plugin/marketplace.json` | The Cursor marketplace `elip`, listing both plugins |
 | `plugins/elip-jobs/` | The Elip for Jobs plugin: its connector (`.mcp.json`), skills and README |
 | `plugins/elip-hiring/` | The Elip for Hiring plugin: its connector (`.mcp.json`), skills and README |
 | `registry/` | The two MCP Registry entries, `ai.tryelip/jobs` and `ai.tryelip/hiring` |
@@ -43,6 +44,10 @@ The official [Elip](https://tryelip.ai) plugins for Claude Code, plus the connec
 
 #### Cursor
 
+Install the plugin so Cursor loads both the connector and the Jobs skills. Copy `plugins/elip-jobs` to `~/.cursor/plugins/local/elip-jobs`, then reload the window. After this repo is imported as a Cursor marketplace, install `elip-jobs` from Customize → Plugins.
+
+The button below adds only the connector. Use it when you want the tools without the plugin skills.
+
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=elip-jobs&config=eyJ1cmwiOiJodHRwczovL21jcC50cnllbGlwLmFpL21jcCJ9)
 
 Or add to `~/.cursor/mcp.json`: `{"mcpServers": {"elip-jobs": {"url": "https://mcp.tryelip.ai/mcp"}}}`
@@ -52,6 +57,14 @@ Or add to `~/.cursor/mcp.json`: `{"mcpServers": {"elip-jobs": {"url": "https://m
 ```bash
 code --add-mcp '{"name":"elip-jobs","type":"http","url":"https://mcp.tryelip.ai/mcp"}'
 ```
+
+#### Hermes Agent
+
+```bash
+hermes mcp add elip-jobs --url https://mcp.tryelip.ai/mcp --auth oauth
+```
+
+This adds the Jobs connector. Complete the browser sign-in, then start a new session or run `/reload mcp`.
 
 #### Claude.ai, Claude Desktop, ChatGPT
 
@@ -68,6 +81,10 @@ Add a custom connector (Settings → Connectors → Add custom connector) with t
 
 #### Cursor
 
+Install the plugin so Cursor loads both the connector and the Hiring skills. Copy `plugins/elip-hiring` to `~/.cursor/plugins/local/elip-hiring`, then reload the window. After this repo is imported as a Cursor marketplace, install `elip-hiring` from Customize → Plugins.
+
+The button below adds only the connector. Use it when you want the tools without the plugin skills.
+
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=elip-hiring&config=eyJ1cmwiOiJodHRwczovL2hpcmluZy5tY3AudHJ5ZWxpcC5haS9tY3AifQ%3D%3D)
 
 Or add to `~/.cursor/mcp.json`: `{"mcpServers": {"elip-hiring": {"url": "https://hiring.mcp.tryelip.ai/mcp"}}}`
@@ -77,6 +94,14 @@ Or add to `~/.cursor/mcp.json`: `{"mcpServers": {"elip-hiring": {"url": "https:/
 ```bash
 code --add-mcp '{"name":"elip-hiring","type":"http","url":"https://hiring.mcp.tryelip.ai/mcp"}'
 ```
+
+#### Hermes Agent
+
+```bash
+hermes mcp add elip-hiring --url https://hiring.mcp.tryelip.ai/mcp --auth oauth
+```
+
+This adds the Hiring connector. Complete the browser sign-in, then start a new session or run `/reload mcp`.
 
 #### Claude.ai, Claude Desktop, ChatGPT
 

@@ -1,0 +1,21 @@
+{
+  "name": "elip",
+  "owner": {
+    "name": "Elip"
+  },
+  "metadata": {
+    "description": "Official Elip plugins — Elip for Jobs (job seekers) and Elip for Hiring (hiring teams)"
+  },
+  "plugins": [
+    {
+      "name": "elip-jobs",
+      "source": "./plugins/elip-jobs",
+      "description": "Elip for Jobs — job search, resume tailoring and applications for job seekers"
+    },
+    {
+      "name": "elip-hiring",
+      "source": "./plugins/elip-hiring",
+      "description": "Elip for Hiring — roles, candidate pipelines and intros for hiring teams"
+    }
+  ]
+}
