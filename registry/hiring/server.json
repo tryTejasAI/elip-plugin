@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.tryelip/hiring",
   "title": "Elip for Hiring",
-  "description": "Run your hiring pipeline with Elip: review roles and candidates, send intros and follow-ups by mail.",
-  "version": "1.0.0",
-  "websiteUrl": "https://tryelip.ai",
+  "description": "Talk to Elip, your AI recruiter: open roles, review candidates, ask for intros and manage calls.",
+  "version": "1.0.1",
+  "websiteUrl": "https://tryelip.ai/agents",
   "repository": {
     "url": "https://github.com/tryTejasAI/elip-plugin",
     "source": "github",
