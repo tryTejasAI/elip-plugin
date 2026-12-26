@@ -8,13 +8,13 @@
     {
       "name": "elip-jobs",
       "source": "./plugins/elip-jobs",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Find jobs that fit you, tailor your resume and track your applications with Elip."
     },
     {
       "name": "elip-hiring",
       "source": "./plugins/elip-hiring",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Talk to Elip, your AI recruiter: open roles, review candidates, ask for intros and manage calls."
     }
   ]
