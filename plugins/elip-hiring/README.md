@@ -11,7 +11,7 @@ In Claude Code:
 /plugin install elip-hiring@elip
 ```
 
-For other apps and sign-in, see the [main README](../../README.md#add-it). For how Elip works with an assistant, read the [guide](https://hiring.mcp.tryelip.ai/mcp/guide).
+For other apps and sign-in, see the [main README](../../README.md#add-it). More about the connectors: [Elip for AI agents](https://tryelip.ai/agents).
 
 ## Commands in Claude Code
 

@@ -11,7 +11,7 @@ In Claude Code:
 /plugin install elip-jobs@elip
 ```
 
-For other apps and sign-in, see the [main README](../../README.md#add-it).
+For other apps and sign-in, see the [main README](../../README.md#add-it). More about the connectors: [Elip for AI agents](https://tryelip.ai/agents).
 
 ## Commands in Claude Code
 
