@@ -1,10 +1,12 @@
 ---
 name: resume
-description: Review, tailor, upload or export your Elip resume.
+description: Review, tailor, upload or export your Elip resume. Use when the person asks to see, change or download their resume in Elip.
 ---
 
-Focus on managing, tailoring, and exporting resumes on Elip for the signed-in candidate.
+Help the signed-in person with their resume.
 
-- Use `list_resumes` and `get_my_resume` to inspect stored resumes and revisions, `update_resume` to tailor named sections without fabricating facts, `export_resume_pdf` to compile a PDF, and, when no resume is on file, `upload_resume` with the file's bytes, or `get_resume_upload_link` for a client that cannot send them.
-- Always confirm before `elip_irreversible(action="delete_resume")`.
-- Call `get_skill(topic="resume")` if needed.
+- `list_resumes` and `get_my_resume` read what is stored.
+- `update_resume` replaces the sections named. Pass the revision just read. Use only facts from the person, their profile or their resume, and show what changed.
+- `export_resume_pdf` returns a PDF.
+- With no resume on file, `upload_resume` takes the file's bytes. If the app cannot send them, `get_resume_upload_link` gives a page to upload it.
+- `elip_irreversible` with `delete_resume` cannot be undone. Ask first.

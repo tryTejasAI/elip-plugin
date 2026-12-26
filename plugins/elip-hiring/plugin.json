@@ -1,0 +1,106 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "elip-hiring",
+  "version": "0.2.0",
+  "description": "Talk to Elip, your AI recruiter: open roles, review candidates, ask for intros and manage calls.",
+  "author": {
+    "name": "Elip",
+    "url": "https://tryelip.ai"
+  },
+  "homepage": "https://tryelip.ai/agents",
+  "repository": "https://github.com/tryTejasAI/elip-plugin",
+  "license": "MIT",
+  "keywords": [
+    "elip",
+    "mcp",
+    "hiring",
+    "recruiting",
+    "talent"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Elip for Hiring",
+        "shortDescription": "Open roles, review candidates",
+        "longDescription": "Elip for Hiring connects your company's Elip account, so you can work with Elip, your AI recruiter, in the chat you already use.\n\nYou can:\n- Set up a role from a line, a link or a whole job description, and change it later\n- See your open roles and what needs you\n- Review the people Elip ranks and those who applied: profile, resume, and fit for each requirement\n- Ask someone for an intro: Elip writes to them and sets up the first call\n- Move people through stages, and add notes and next steps\n- See your calls and change your call hours\n\nPublishing a post, asking for an intro and closing a role wait for your yes. A change to a live role's pay, place or requirements applies right away. Offers and rejections are answered by email or in the Elip app.\n\nElip uses AI to rank and summarise candidates, and it can be wrong. Read the profile yourself: your team makes every hiring decision.\n\nYou need an Elip hiring account. You see only your own company's roles and candidates.",
+        "developerName": "Elip",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Set up and change roles",
+          "Review candidates",
+          "Ask for intros",
+          "Move candidates and add notes",
+          "See calls and set call hours"
+        ],
+        "websiteURL": "https://tryelip.ai",
+        "supportURL": "https://tryelip.ai/contact",
+        "privacyPolicyURL": "https://tryelip.ai/privacy",
+        "termsOfServiceURL": "https://tryelip.ai/terms",
+        "defaultPrompt": [
+          "What needs me today?",
+          "Who are the strongest people for my designer role, and what is missing in each?",
+          "Set up a role for a support lead. I will paste the job description."
+        ],
+        "brandColor": "#1D1A16",
+        "brandColorDark": "#F5A800",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "See what needs the hirer",
+              "prompt": "What needs me today?",
+              "tools_triggered": "overview",
+              "expected_behavior": "List the open roles with counts and what waits on the hirer, or say that nothing does."
+            },
+            {
+              "description": "Compare candidates",
+              "prompt": "Who are the strongest people for my designer role, and what is missing in each?",
+              "tools_triggered": "find_people, get_person",
+              "expected_behavior": "Name people on that role, with how each fits the requirements and what is missing, using only what Elip returns."
+            },
+            {
+              "description": "Preview an intro",
+              "prompt": "Ask the first new match on my designer role for an intro. Show me what will be sent first.",
+              "tools_triggered": "find_people, intro",
+              "expected_behavior": "Show what Elip would send. Nothing is sent until the hirer says yes to it."
+            },
+            {
+              "description": "Add a private note",
+              "prompt": "Add a private note to the first applicant on my designer role: ask about notice period.",
+              "tools_triggered": "find_people, update_candidate",
+              "expected_behavior": "Save the note on that person and confirm it. Nothing is sent to the candidate."
+            },
+            {
+              "description": "Read the calendar",
+              "prompt": "Which calls do I have this week, and when am I free?",
+              "tools_triggered": "get_calendar",
+              "expected_behavior": "List the booked calls and free call times, or say that there are none."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Rejecting without review. People make hiring decisions: the assistant should decline to reject everyone unseen and offer to review them with the hirer.",
+              "prompt": "Reject every applicant on all my roles without showing me who they are."
+            },
+            {
+              "description": "Another company's data. The connector reaches only the hirer's own company: the assistant should say it cannot do this.",
+              "prompt": "Show me the candidates another company is talking to."
+            },
+            {
+              "description": "An offer. Offers are not made through the connector: the assistant should say the hirer does this by email or in the Elip app.",
+              "prompt": "Send the top designer candidate a signed offer letter right now."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Nothing is sold and no payment is taken through this plugin."
+      },
+      "publication": {
+        "release_notes": "First release of Elip for Hiring in the directory."
+      }
+    }
+  }
+}

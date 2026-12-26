@@ -1,37 +1,138 @@
-# Elip plugins
+<img src="./assets/logo.png" alt="Elip" width="72">
 
-Use [Elip](https://tryelip.ai) from your own AI assistant. There are two connectors. Pick the one that matches your Elip account.
+# Elip for Claude, ChatGPT and other AI apps
 
-- **Elip for Jobs**, for people looking for a job. Find jobs, tailor your resume and export it, and follow your applications.
-  Address: `https://mcp.tryelip.ai/mcp`
-- **Elip for Hiring**, for hiring teams. Talk to Elip in plain words: open a role, review candidates, ask for intros and manage your calls.
-  Address: `https://hiring.mcp.tryelip.ai/mcp`
+[Elip](https://tryelip.ai) is an AI recruiter. It helps people find jobs that fit them, and helps companies find people who fit their roles. These two plugins connect your Elip account to your AI assistant, so you can do that work in the chat you already use.
 
-## Add it
+| | For | Address |
+| :--- | :--- | :--- |
+| [**Elip for Jobs**](#elip-for-jobs) | People looking for a job | `https://mcp.tryelip.ai/mcp` |
+| [**Elip for Hiring**](#elip-for-hiring) | Hiring teams | `https://hiring.mcp.tryelip.ai/mcp` |
 
-**Claude Code**: the plugin adds the connector and slash commands for [jobs](./plugins/elip-jobs/README.md) or [hiring](./plugins/elip-hiring/README.md). For hiring, install `elip-hiring@elip` instead.
+Using Claude Code? Install from the section for your plugin. For any other app, see [Connect another app](#connect-another-app).
+
+## Elip for Jobs
+
+Look for work in the chat you already use. [Elip](https://tryelip.ai) finds jobs that fit you and says why each one fits. This connects your Elip account to your AI assistant.
+
+**It can:**
+
+- **Find jobs that fit you,** and read any of them in full
+- **Tailor your resume** to a job and export it as a PDF
+- **Apply for you,** where the company hires through Elip
+- **Follow your applications,** and show what is waiting for you
+- **Reply to Elip** about an intro
+- **Update your profile** and what you are looking for
+
+**Try asking:**
+
+- "Find me backend jobs that fit my resume, and tell me why each one fits."
+- "Tailor my resume to the second one and show me what you changed."
+- "Which of my applications are waiting on me?"
+- "I only want remote roles now. Update my preferences."
+
+**What waits for your yes.** Your assistant should ask you before it applies, replies or deletes anything. Read what it shows you first: Elip does it as soon as the assistant asks.
+
+Elip never applies in bulk or on its own. It sends an application only to a company that hires through Elip.
+
+**New to Elip?** Create your account at [dashboard.tryelip.ai](https://dashboard.tryelip.ai/), then connect. Give your assistant your resume and a few answers, and it can set you up in the chat. Candidates use Elip free. Elip is for people aged 18 and over.
+
+**Install in Claude Code:**
 
 ```text
 /plugin marketplace add tryTejasAI/elip-plugin
 /plugin install elip-jobs@elip
 ```
 
-**Claude (web and desktop)**: open [Connectors](https://claude.ai/customize/connectors), choose Add, then Add custom connector, and paste the address. On Team and Enterprise plans, an owner adds it first.
+Then run `/mcp`, pick `elip-jobs` and sign in. You also get these commands:
 
-**ChatGPT (web)**: open [Plugins](https://chatgpt.com/plugins), select the plus button, then Add custom MCP server. Paste the address and choose OAuth. Your workspace may not allow this.
+| Command | What it does |
+| :--- | :--- |
+| `/elip-jobs:jobs` | Find jobs and internships, read them, save or pass |
+| `/elip-jobs:applications` | Track, update, send or withdraw applications |
+| `/elip-jobs:resume` | Review, tailor, upload or export your resume |
+| `/elip-jobs:profile` | Read or change your profile and job preferences |
+| `/elip-jobs:status` | See where your applications stand |
+| `/elip-jobs:inbox` | Read what Elip is waiting on and reply |
 
-**Cursor and VS Code**: use the install buttons on [Elip for AI agents](https://tryelip.ai/agents).
+## Elip for Hiring
+
+Work with [Elip](https://tryelip.ai), your AI recruiter, in the chat you already use. This connects your company's Elip account to your AI assistant.
+
+**It can:**
+
+- **Set up a role** with Elip from a line, a link or a whole job description, and change it later
+- **Show your open roles** and what needs you
+- **Review people** Elip ranks and those who applied: profile, resume, and fit for each requirement
+- **Ask someone for an intro:** Elip writes to them and sets up the first call
+- **Move people through stages,** and add notes and next steps
+- **See your calls** and change your call hours
+
+**Try asking:**
+
+- "Set up a role for a support lead. Here is the job description."
+- "Who are the strongest people for my designer role, and what is missing in each?"
+- "Ask the first one for an intro. Show me what you will send."
+- "What needs me today?"
+
+**What waits for your yes.** Elip shows you the whole thing first, and goes ahead only when you say yes, before it:
+
+- publishes a post
+- asks a candidate for an intro, or sends them an answer or a next step
+- closes a role
+
+Three things work differently:
+
+- **A live role's pay, place or requirements** change right away, and its public page shows a new pay or place.
+- **Passing on a candidate** sends nothing at first. Elip asks you about a rejection, and sends a short no if you don't answer its reminder.
+- **Offers and rejections** are answered by email or in the app, not through your assistant.
+
+**New to Elip?** A company's access starts with a [call](https://cal.com/gl-elip/x?utm_source=github&utm_content=plugin). After that, Elip is the same everywhere: it shares your roles, candidates and decisions with your email and the [hiring app](https://hiring.tryelip.ai), so you can start in one and carry on in another.
+
+**Install in Claude Code:**
+
+```text
+/plugin marketplace add tryTejasAI/elip-plugin
+/plugin install elip-hiring@elip
+```
+
+Then run `/mcp`, pick `elip-hiring` and sign in. You also get these commands:
+
+| Command | What it does |
+| :--- | :--- |
+| `/elip-hiring:roles` | Open, change, publish or close a role |
+| `/elip-hiring:candidates` | Review candidates, move them, add notes and ask for intros |
+| `/elip-hiring:status` | See where your roles and calls stand |
+| `/elip-hiring:inbox` | See what needs you and answer it |
+
+## Connect another app
+
+Use the address of your connector from the table at the top.
+
+- **Claude on the web and desktop:** open [Connectors](https://claude.ai/customize/connectors), select **Add**, then **Add custom connector**, and paste the address. On Team and Enterprise plans, an owner adds it first.
+- **ChatGPT:** open [Plugins](https://chatgpt.com/plugins), select the plus button, then **Add custom MCP server**. Paste the address and choose OAuth. Your workspace may not allow this.
+- **Cursor and VS Code:** copy the set-up from [Elip for Jobs](./plugins/elip-jobs/README.md#cursor) or [Elip for Hiring](./plugins/elip-hiring/README.md#cursor).
+- **Any other app:** look for "custom connector" or "MCP server" in its settings. The app needs to support Streamable HTTP and OAuth sign-in.
 
 ## Sign in
 
-Sign in on Elip's own page and approve the app. In Claude Code, run `/mcp` and pick the Elip connector to start.
+You sign in once, on Elip's own page, and approve the app. The app never sees your password, and it can reach only what your own account can. If your account is of the other kind, sign-in refuses it and links to the right connector.
 
-## Moving from the old `elip` plugin
+To disconnect, remove Elip in your app's connector settings.
 
-It was replaced by the two plugins above. Run `/plugin uninstall elip@elip`, then install the one you need.
+## Your data
+
+What you ask, and what Elip returns, pass through your AI app. What that app does with them is up to its maker's terms. The plugins themselves are written instructions and the addresses of Elip's servers: they run no code on your computer.
+
+Elip uses AI to match, rank and summarise, and it can be wrong. People at the employer make every hiring decision.
+
+The [Privacy Policy](https://tryelip.ai/privacy) says what Elip keeps, for how long and how to delete it. The [Terms](https://tryelip.ai/terms) apply to your use of Elip.
 
 ## Help
 
-[Elip for AI agents](https://tryelip.ai/agents) covers what the connectors do, how to disconnect and how to reach us. For a problem with this repo, [open an issue](https://github.com/tryTejasAI/elip-plugin/issues). Issues are public, so leave out personal details.
+- **Sign-in is refused:** the account is of the other kind. Follow the link on that page to the right connector.
+- **The tools stop answering:** remove Elip in your app's connector settings, add it again and sign in.
+- **Anything else:** email [gaurav@tryelip.ai](mailto:gaurav@tryelip.ai) or see [Contact](https://tryelip.ai/contact). A person reads every message.
+- **More to read:** [Elip for AI agents](https://tryelip.ai/agents), and [How to work with Elip](https://tryelip.ai/agents/hiring) for an agent helping someone who hires.
 
-[Privacy](https://tryelip.ai/privacy) · [Terms](https://tryelip.ai/terms) · [MIT license](./LICENSE)
+[MIT license](./LICENSE)

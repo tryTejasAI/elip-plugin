@@ -1,11 +1,13 @@
 ---
 name: applications
-description: Track, update, send or withdraw job applications in Elip.
+description: Track, update, send or withdraw job applications in Elip. Use when the person asks about their applications or a role's application form.
 ---
 
-Focus on tracking and updating job applications for the signed-in candidate.
+Help the signed-in person with their job applications.
 
-- Use `get_candidate_status` or `my_applications` (`include_closed=true` only if asked) for overview, `elip_read(action="application"|"call_feedback")` for details, and `elip_act` to add, confirm, move, or update applications.
-- A role's own apply form: `elip_read(action="job_application")` reads it; `elip_act` `save_application_draft` and `upload_application_file` save answers and files; `submit_application` (`elip_irreversible`) sends it once and is the candidate's consent. A client that cannot send a file's bytes gives the person the form's `app_url`. Once sent, an application whose role allows edits is changed with the same `save_application_draft`, and `job_application` says whether it can still change. Each sent application has an application id.
-- Always confirm before `elip_irreversible` (`withdraw`, `delete_application`, `submit_application`).
-- Call `get_skill(topic="applications")` if parameter shapes are needed.
+- `get_candidate_status` or `my_applications` gives the overview; pass `include_closed` as true only when they ask about closed ones. `elip_read` with `application` or `call_feedback` gives the details.
+- `elip_act` adds, confirms, moves or updates an application.
+- A role's own application form: `elip_read` with `job_application` reads it. `elip_act` with `save_application_draft` and `upload_application_file` saves answers and files. If the app cannot send a file's bytes, give the person the form's `app_url`.
+- `elip_irreversible` with `submit_application` sends the form once. Show the person the answers first, and send only on their yes.
+- After sending, a role that allows edits takes changes through `save_application_draft`; `job_application` says whether it still can.
+- `elip_irreversible` with `withdraw` or `delete_application` cannot be undone. Ask first.

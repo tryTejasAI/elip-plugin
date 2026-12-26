@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "elip-jobs": {
+      "type": "streamable-http",
+      "url": "https://mcp.tryelip.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.tryelip.ai/mcp/authorize",
+            "tokenUrl": "https://mcp.tryelip.ai/mcp/token",
+            "registrationUrl": "https://mcp.tryelip.ai/mcp/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "mcp"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

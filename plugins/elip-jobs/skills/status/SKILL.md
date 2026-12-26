@@ -1,8 +1,8 @@
 ---
 name: status
-description: See where your job applications stand in Elip.
+description: See where your job applications stand in Elip. Use when the person asks for a quick overview.
 ---
 
-Call `get_candidate_status` directly (pass `include_closed: true` only when closed roles are needed); no `get_skill` call is needed first.
+Call `get_candidate_status`. Pass `include_closed` as true only when the person asks about closed roles.
 
-- Present results split clearly into what needs the user's action vs waiting on others.
+Show what needs the person apart from what is waiting on others.

@@ -1,6 +1,6 @@
 ---
 name: roles
-description: Open, change, publish or close a role with Elip.
+description: Open, change, publish or close a role with Elip. Use when the hirer talks about setting up or changing a role.
 ---
 
 Help the signed-in hirer with their roles.
@@ -12,4 +12,3 @@ Help the signed-in hirer with their roles.
 - A post and application form that are ready come back in `prepared`. Show them whole. Call `send` with the id only after the hirer says yes to that version.
 - A live role's pay, place and requirements change as soon as Elip is told. Check with the hirer first.
 - `close_role` closes a live role or deletes a draft, and `share` gets a public link. Both can return `will` and a `confirm`: show what will happen, and repeat the call with `confirm` only on the hirer's yes.
-- `get_skill` returns the full guide.

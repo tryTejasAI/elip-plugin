@@ -2,20 +2,23 @@
   "name": "elip",
   "description": "Elip for Jobs, for job seekers, and Elip for Hiring, for hiring teams.",
   "owner": {
-    "name": "Elip"
+    "name": "Elip",
+    "url": "https://tryelip.ai"
   },
   "plugins": [
     {
       "name": "elip-jobs",
       "source": "./plugins/elip-jobs",
-      "version": "0.1.1",
-      "description": "Find jobs that fit you, tailor your resume and track your applications with Elip."
+      "version": "0.2.0",
+      "description": "Find jobs that fit you, tailor your resume, apply where the company hires through Elip, and follow your applications.",
+      "displayName": "Elip for Jobs"
     },
     {
       "name": "elip-hiring",
       "source": "./plugins/elip-hiring",
-      "version": "0.1.1",
-      "description": "Talk to Elip, your AI recruiter: open roles, review candidates, ask for intros and manage calls."
+      "version": "0.2.0",
+      "description": "Talk to Elip, your AI recruiter: open roles, review candidates, ask for intros and manage calls.",
+      "displayName": "Elip for Hiring"
     }
   ]
 }
