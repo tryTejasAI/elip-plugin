@@ -7,6 +7,7 @@ Work with [Elip](https://tryelip.ai), your AI recruiter, in the chat you already
 - **Set up a role** with Elip from a line, a link or a whole job description, and change it later
 - **Show your open roles** and what needs you
 - **Review people** Elip ranks and those who applied: profile, resume, and fit for each requirement
+- **Find a person** by name, title, company, LinkedIn, GitHub or application id, and those who applied or are in your pipeline by email or phone too. If several fit, your assistant should ask which one you mean
 - **Ask someone for an intro:** Elip writes to them and sets up the first call
 - **Move people through stages,** and add notes and next steps
 - **See your calls** and change your call hours
@@ -15,22 +16,26 @@ Work with [Elip](https://tryelip.ai), your AI recruiter, in the chat you already
 
 - "Set up a role for a support lead. Here is the job description."
 - "Who are the strongest people for my designer role, and what is missing in each?"
-- "Ask the first one for an intro. Show me what you will send."
+- "Draft an intro to the first one. I want to read it before it goes."
 - "What needs me today?"
 
-## What waits for your yes
+## What happens at once, and what waits
 
-Elip shows you the whole thing first, and goes ahead only when you say yes, before it:
+What you ask for is done at once, and the answer says what happened and whom Elip mailed. An intro is written and sent, a next step is set, a person moves to another role, or you get a link to share, with no preview first. To read an email before it goes, ask for it as a draft.
 
-- publishes a post
-- asks a candidate for an intro, or sends them an answer or a next step
-- closes a role
+These wait for your yes:
 
-Three things work differently:
+- publishing a role or its changes: you see the post first
+- closing a role or deleting a draft: you are told what ends first
+- sending an email you asked for as a draft
+
+Also:
 
 - **A live role's pay, place or requirements** change right away, and its public page shows a new pay or place.
 - **Passing on a candidate** sends nothing at first. Elip asks you about a rejection, and sends a short no if you don't answer its reminder.
-- **Offers and rejections** are answered by email or in the app, not through your assistant.
+- **An offer, or a rejection with its reasons,** goes only on your own yes, given in the app or by email, not through your assistant.
+- **Intros through your assistant** stop for the day once 30 have started (India time). The app and email have no such limit.
+- **No calendar connected?** The answer gives you the link to connect Google Calendar, Calendly or Cal.com.
 
 ## New to Elip?
 

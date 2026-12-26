@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "elip-hiring",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Talk to Elip, your AI recruiter: open roles, review candidates, ask for intros and manage calls.",
   "author": {
     "name": "Elip",
@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "Elip for Hiring",
         "shortDescription": "Open roles, review candidates",
-        "longDescription": "Elip for Hiring connects your company's Elip account, so you can work with Elip, your AI recruiter, in the chat you already use.\n\nYou can:\n- Set up a role from a line, a link or a whole job description, and change it later\n- See your open roles and what needs you\n- Review the people Elip ranks and those who applied: profile, resume, and fit for each requirement\n- Ask someone for an intro: Elip writes to them and sets up the first call\n- Move people through stages, and add notes and next steps\n- See your calls and change your call hours\n\nPublishing a post, asking for an intro and closing a role wait for your yes. A change to a live role's pay, place or requirements applies right away. Offers and rejections are answered by email or in the Elip app.\n\nElip uses AI to rank and summarise candidates, and it can be wrong. Read the profile yourself: your team makes every hiring decision.\n\nYou need an Elip hiring account. You see only your own company's roles and candidates.",
+        "longDescription": "Elip for Hiring connects your company's Elip account, so you can work with Elip, your AI recruiter, in the chat you already use.\n\nYou can:\n- Set up a role from a line, a link or a whole job description, and change it later\n- See your open roles and what needs you\n- Review the people Elip ranks and those who applied: profile, resume, and fit for each requirement\n- Ask someone for an intro: Elip writes to them and sets up the first call\n- Move people through stages, and add notes and next steps\n- See your calls and change your call hours\n\nWhat you ask for is done at once, an intro included. Publishing a post, closing a role and sending an email you asked for as a draft wait for your yes. A change to a live role's pay, place or requirements applies right away. An offer, or a rejection with its reasons, goes only on your own yes, in the Elip app or by email. Through your assistant, up to 30 intros can be started in a day. With no calendar connected, you get the link to connect one.\n\nElip uses AI to rank and summarise candidates, and it can be wrong. Read the profile yourself: your team makes every hiring decision.\n\nYou need an Elip hiring account. You see only your own company's roles and candidates.",
         "developerName": "Elip",
         "category": "Business & Operations",
         "capabilities": [
@@ -62,10 +62,10 @@
               "expected_behavior": "Name people on that role, with how each fits the requirements and what is missing, using only what Elip returns."
             },
             {
-              "description": "Preview an intro",
-              "prompt": "Ask the first new match on my designer role for an intro. Show me what will be sent first.",
-              "tools_triggered": "find_people, intro",
-              "expected_behavior": "Show what Elip would send. Nothing is sent until the hirer says yes to it."
+              "description": "Draft an intro",
+              "prompt": "Write an intro email to the first new match on my designer role as a draft. Do not send it.",
+              "tools_triggered": "find_people, ask_elip",
+              "expected_behavior": "Show the whole draft Elip wrote. Nothing is mailed to the candidate: the draft goes only if the hirer then says yes to it."
             },
             {
               "description": "Add a private note",
