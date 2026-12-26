@@ -1,109 +1,37 @@
 # Elip plugins
 
-The official [Elip](https://tryelip.ai) plugins for Claude Code, plus the connector links for Cursor, VS Code, Claude.ai, Claude Desktop and ChatGPT. This one repo holds both of Elip's connectors. Pick the one that matches your Elip account: an account of the other kind is refused at sign-in, with a link to the right one.
+Use [Elip](https://tryelip.ai) from your own AI assistant. There are two connectors. Pick the one that matches your Elip account.
 
-| Connector | For | Connector URL | Plugin |
-| :--- | :--- | :--- | :--- |
-| **Elip for Jobs** | job seekers | `https://mcp.tryelip.ai/mcp` | [`elip-jobs`](./plugins/elip-jobs/README.md) |
-| **Elip for Hiring** | hiring teams | `https://hiring.mcp.tryelip.ai/mcp` | [`elip-hiring`](./plugins/elip-hiring/README.md) |
+- **Elip for Jobs**, for people looking for a job. Find jobs, tailor your resume and export it, and follow your applications.
+  Address: `https://mcp.tryelip.ai/mcp`
+- **Elip for Hiring**, for hiring teams. Talk to Elip in plain words: open a role, review candidates, ask for intros and manage your calls.
+  Address: `https://hiring.mcp.tryelip.ai/mcp`
 
-## What's in this repo
+## Add it
 
-| Path | What it is |
-| :--- | :--- |
-| `.claude-plugin/marketplace.json` | The Claude Code marketplace `elip`, listing both plugins |
-| `plugins/elip-jobs/` | The Elip for Jobs plugin: its connector (`.mcp.json`), skills and README |
-| `plugins/elip-hiring/` | The Elip for Hiring plugin: its connector (`.mcp.json`), skills and README |
-| `registry/` | The two MCP Registry entries, `ai.tryelip/jobs` and `ai.tryelip/hiring` |
-| `docs/publishing.md` | How the connectors are listed in directories and marketplaces |
-| `assets/logo.png` | The Elip logo used in directory listings |
-
-## What you can do
-
-### Elip for Jobs
-- **Job search & discovery:** find roles matching your background, refine criteria conversationally, inspect full job pages, save or pass.
-- **Resume review & tailoring:** read your confirmed profile and stored resumes, tailor sections to a role without inventing experience, switch default resumes, export PDFs.
-- **Applications & outreach:** track applications across stages (`saved`, `ready`, `applied`, `interview`, `offer`, `closed`), update progress, and continue intro email threads through Elip.
-
-### Elip for Hiring
-- **Pipeline & candidate review:** create roles from a JD, refine briefs and filters, review ranked candidates, read call scorecards and resumes, move candidates across stages or roles.
-- **Follow-ups, meetings & outreach:** add assignments or reminders on a candidate timeline, reply on your shared recruiter/intro threads, inspect or update calendar availability.
-- **Shared state:** every action uses your real Elip account and writes into the same dashboard and email threads.
-
-## Install
-
-### Elip for Jobs
-
-#### Claude Code
+**Claude Code**: the plugin adds the connector and slash commands for [jobs](./plugins/elip-jobs/README.md) or [hiring](./plugins/elip-hiring/README.md). For hiring, install `elip-hiring@elip` instead.
 
 ```text
 /plugin marketplace add tryTejasAI/elip-plugin
 /plugin install elip-jobs@elip
 ```
 
-#### Cursor
+**Claude (web and desktop)**: open [Connectors](https://claude.ai/customize/connectors), choose Add, then Add custom connector, and paste the address. On Team and Enterprise plans, an owner adds it first.
 
-[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=elip-jobs&config=eyJ1cmwiOiJodHRwczovL21jcC50cnllbGlwLmFpL21jcCJ9)
+**ChatGPT (web)**: open [Plugins](https://chatgpt.com/plugins), select the plus button, then Add custom MCP server. Paste the address and choose OAuth. Your workspace may not allow this.
 
-Or add to `~/.cursor/mcp.json`: `{"mcpServers": {"elip-jobs": {"url": "https://mcp.tryelip.ai/mcp"}}}`
-
-#### VS Code
-
-```bash
-code --add-mcp '{"name":"elip-jobs","type":"http","url":"https://mcp.tryelip.ai/mcp"}'
-```
-
-#### Claude.ai, Claude Desktop, ChatGPT
-
-Add a custom connector (Settings → Connectors → Add custom connector) with the URL `https://mcp.tryelip.ai/mcp`.
-
-### Elip for Hiring
-
-#### Claude Code
-
-```text
-/plugin marketplace add tryTejasAI/elip-plugin
-/plugin install elip-hiring@elip
-```
-
-#### Cursor
-
-[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=elip-hiring&config=eyJ1cmwiOiJodHRwczovL2hpcmluZy5tY3AudHJ5ZWxpcC5haS9tY3AifQ%3D%3D)
-
-Or add to `~/.cursor/mcp.json`: `{"mcpServers": {"elip-hiring": {"url": "https://hiring.mcp.tryelip.ai/mcp"}}}`
-
-#### VS Code
-
-```bash
-code --add-mcp '{"name":"elip-hiring","type":"http","url":"https://hiring.mcp.tryelip.ai/mcp"}'
-```
-
-#### Claude.ai, Claude Desktop, ChatGPT
-
-Add a custom connector (Settings → Connectors → Add custom connector) with the URL `https://hiring.mcp.tryelip.ai/mcp`.
-
-## Upgrading from the old `elip` plugin
-
-The single `elip` plugin has been split in two. Remove it with `/plugin uninstall elip@elip`, then install `elip-jobs` or `elip-hiring` as above.
+**Cursor and VS Code**: use the install buttons on [Elip for AI agents](https://tryelip.ai/agents).
 
 ## Sign in
 
-The first Elip tool call opens sign-in in your browser. If it does not, run `/mcp` in Claude Code, pick the connector and sign in.
+Sign in on Elip's own page and approve the app. In Claude Code, run `/mcp` and pick the Elip connector to start.
 
-## Slash commands (Claude Code plugins)
+## Moving from the old `elip` plugin
 
-- Elip for Jobs: `/elip-jobs:jobs`, `/elip-jobs:applications`, `/elip-jobs:resume`, `/elip-jobs:profile`, `/elip-jobs:status`, `/elip-jobs:inbox`
-- Elip for Hiring: `/elip-hiring:roles`, `/elip-hiring:candidates`, `/elip-hiring:status`, `/elip-hiring:inbox`
+It was replaced by the two plugins above. Run `/plugin uninstall elip@elip`, then install the one you need.
 
-## Permissions & Safety
+## Help
 
-- **Acts strictly as you:** OAuth grants only what your signed-in Elip account can already access. Tools are role-gated.
-- **Confirmation on irreversible actions:** destructive or external actions (deleting, sharing links, sending intros, withdrawing) run on dedicated tools with required idempotency keys, so Claude asks before running them.
-- **Private media stays private:** raw call recordings, transcripts, playback links, and personal contact fields outside authorized views are never exposed.
+[Elip for AI agents](https://tryelip.ai/agents) covers what the connectors do, how to disconnect and how to reach us. For a problem with this repo, [open an issue](https://github.com/tryTejasAI/elip-plugin/issues). Issues are public, so leave out personal details.
 
-## Links & License
-
-- Website: https://tryelip.ai · Privacy: https://tryelip.ai/privacy
-- Repository: https://github.com/tryTejasAI/elip-plugin
-- How we publish (directories, versions): [docs/publishing.md](./docs/publishing.md)
-- License: [MIT](./LICENSE)
+[Privacy](https://tryelip.ai/privacy) · [Terms](https://tryelip.ai/terms) · [MIT license](./LICENSE)

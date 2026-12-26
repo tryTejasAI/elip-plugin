@@ -1,6 +1,6 @@
 ---
 name: profile
-description: View or update your Elip profile, search preferences, and account setup.
+description: Read or change your Elip profile and job preferences.
 ---
 
 Focus on profile details, search preferences, and onboarding setup for the signed-in user.

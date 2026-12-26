@@ -1,7 +1,7 @@
 {
   "name": "elip-jobs",
-  "version": "0.1.0",
-  "description": "Elip for Jobs \u2014 job search, resume tailoring, applications, and Elip email threads via the Elip for Jobs MCP connector.",
+  "version": "0.1.1",
+  "description": "Find jobs that fit you, tailor your resume and track your applications with Elip.",
   "author": {
     "name": "Elip"
   },

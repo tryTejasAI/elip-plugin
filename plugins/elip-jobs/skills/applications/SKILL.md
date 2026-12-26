@@ -1,6 +1,6 @@
 ---
 name: applications
-description: Track applications, log interviews, update stages, or withdraw.
+description: Track, update, send or withdraw job applications in Elip.
 ---
 
 Focus on tracking and updating job applications for the signed-in candidate.

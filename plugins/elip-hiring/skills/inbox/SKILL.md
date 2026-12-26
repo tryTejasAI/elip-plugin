@@ -1,10 +1,10 @@
 ---
 name: inbox
-description: Check waiting Elip email threads, pending decisions, and reply to Elip.
+description: See what needs you in Elip for Hiring and answer it.
 ---
 
-Call `whats_waiting` directly (compact by default, optionally scoped by `opening_id` or `thread_ref`; pass `include_replies=true` only when full message bodies are needed).
+Call `overview` to see what is waiting on the hirer.
 
-- Surface `held` decisions (`decide` vs `wait`) and unread replies clearly.
-- Always show the exact draft text and get explicit user confirmation before calling `reply_to_elip`.
-- Fetch `get_skill(topic="threads")` if thread or reply parameters are unclear.
+- Each item has an id for `send`, the tool that answers it, or a link to the app page where the hirer does it.
+- Show the hirer exactly what would be sent, and call `send` only on their yes. To answer a candidate's question, pass the hirer's answer as `text`; it is mailed as written.
+- For anything else, use `ask_elip` in plain words.

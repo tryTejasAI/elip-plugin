@@ -1,6 +1,6 @@
 ---
 name: resume
-description: Review, tailor, edit, upload, or export your Elip resumes as PDF.
+description: Review, tailor, upload or export your Elip resume.
 ---
 
 Focus on managing, tailoring, and exporting resumes on Elip for the signed-in candidate.

@@ -1,6 +1,6 @@
 {
   "name": "elip",
-  "description": "Official Elip plugins \u2014 Elip for Jobs (job seekers) and Elip for Hiring (hiring teams)",
+  "description": "Elip for Jobs, for job seekers, and Elip for Hiring, for hiring teams.",
   "owner": {
     "name": "Elip"
   },
@@ -8,14 +8,14 @@
     {
       "name": "elip-jobs",
       "source": "./plugins/elip-jobs",
-      "version": "0.1.0",
-      "description": "Elip for Jobs \u2014 job search, resume tailoring and applications for job seekers"
+      "version": "0.1.1",
+      "description": "Find jobs that fit you, tailor your resume and track your applications with Elip."
     },
     {
       "name": "elip-hiring",
       "source": "./plugins/elip-hiring",
-      "version": "0.1.0",
-      "description": "Elip for Hiring \u2014 roles, candidate pipelines and intros for hiring teams"
+      "version": "0.1.1",
+      "description": "Talk to Elip, your AI recruiter: open roles, review candidates, ask for intros and manage calls."
     }
   ]
 }
