@@ -1,6 +1,6 @@
 ---
 name: inbox
-description: Check waiting Elip email threads, pending decisions, and reply to Elip.
+description: Read what Elip is waiting on and reply.
 ---
 
 Call `whats_waiting` directly (compact by default, optionally scoped by `thread_ref`; pass `include_replies=true` only when full message bodies are needed).

@@ -1,7 +1,7 @@
 {
   "name": "elip-hiring",
   "version": "0.1.0",
-  "description": "Elip for Hiring \u2014 roles, candidate pipelines, intros, and Elip email threads via the Elip for Hiring MCP connector.",
+  "description": "Talk to Elip, your AI recruiter: open roles, review candidates, ask for intros and manage calls.",
   "author": {
     "name": "Elip"
   },

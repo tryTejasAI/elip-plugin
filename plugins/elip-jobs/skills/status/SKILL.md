@@ -1,6 +1,6 @@
 ---
 name: status
-description: Get live job application status via the Elip jobs connector.
+description: See where your job applications stand in Elip.
 ---
 
 Call `get_candidate_status` directly (pass `include_closed: true` only when closed roles are needed); no `get_skill` call is needed first.

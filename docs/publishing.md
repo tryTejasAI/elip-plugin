@@ -5,11 +5,10 @@ Two remote MCP servers (streamable HTTP, OAuth 2.1 with dynamic client registrat
 - **Elip for Jobs**: `https://mcp.tryelip.ai/mcp`, registry name `ai.tryelip/jobs`, file `registry/jobs/server.json`
 - **Elip for Hiring**: `https://hiring.mcp.tryelip.ai/mcp`, registry name `ai.tryelip/hiring`, file `registry/hiring/server.json`
 
-Checked against the live docs on 2026-12-21. Nothing here has been submitted or published.
+The steps were checked against the live docs on 2026-12-21. Both connectors are in the MCP Registry, at version 1.0.0.
 
 Before anything: both URLs must answer an unauthenticated `POST /mcp` with `401` and a
-`WWW-Authenticate: Bearer resource_metadata=...` header. On 2026-12-21 the Jobs URL did;
-`hiring.mcp.tryelip.ai` returned no response at all, so it is not deployed yet. Do not submit Hiring until it is.
+`WWW-Authenticate: Bearer resource_metadata=...` header. On 2026-12-26 both did.
 
 ## a. Official MCP Registry
 
@@ -37,7 +36,7 @@ The name `ai.tryelip/...` is reverse-DNS of `tryelip.ai`, so you prove you own t
    `MCP_PRIVATE_KEY="<hex from step 6>" mcp-publisher login dns --domain tryelip.ai`
    (`--private-key-file <file>` also works.) One login covers both `ai.tryelip/jobs` and `ai.tryelip/hiring`.
 8. Publish Jobs: `cd registry/jobs && mcp-publisher publish`
-9. Publish Hiring (after its host is live): `cd registry/hiring && mcp-publisher publish`
+9. Publish Hiring: `cd registry/hiring && mcp-publisher publish`
 10. Verify:
     - `curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=ai.tryelip"` lists both names.
     - `curl "https://registry.modelcontextprotocol.io/v0.1/servers/ai.tryelip%2Fjobs/versions/latest"`
@@ -90,20 +89,20 @@ Authentication step: choose OAuth with dynamic client registration (`oauth_dcr`)
 ### Elip for Hiring: paste-ready
 
 - Name: `Elip for Hiring`
-- One-liner (≤200): `Run your hiring pipeline with Elip: see roles and candidates, read a person's profile, and act on intros and follow-ups.`
+- One-liner (≤200): `Talk to Elip, your AI recruiter: open roles, review candidates, ask for intros and manage calls.`
 - Description (≤2,000):
   ```
-  Elip for Hiring connects Claude to your team's Elip hiring workspace. Ask Claude which roles are open, who is in each pipeline, what a candidate's profile and history look like, and what needs your attention.
+  Elip for Hiring connects Claude to Elip, your AI recruiter. Talk to Elip in plain words to open a role, change it, or compare candidates. Ask Claude which roles are open, who is on each one, and what needs your attention.
 
-  Claude can also act for you: send an intro, move a candidate, or follow up by mail. Read-only lookups, ordinary actions and irreversible actions are separate tools, and each is annotated so Claude asks before anything that cannot be undone.
+  Claude can also move a candidate, add a note, ask for an intro, or change your call hours. A job post or an intro is shown to you in full first, and goes out on your yes. A live role's pay, place and requirements change as soon as Elip is told.
 
-  You sign in with your Elip hiring account and see only your own team's roles and candidates. Hiring decisions stay with you: Elip prepares and sends, you decide.
+  You sign in with your Elip hiring account and see only your own company's roles and candidates. Hiring decisions stay with you.
   ```
 - Categories: Recruiting and HR; Productivity
 - Example prompts:
-  1. `What is the status of my open roles?`
-  2. `Show me the pipeline for the backend engineer role and who needs a reply.`
-  3. `Give me the full profile for the second candidate, then draft a follow-up.`
+  1. `What needs me on my open roles?`
+  2. `Open a role for a backend engineer from this job description.`
+  3. `Show me the new applicants for the backend engineer role and compare the top two.`
 - Documentation URL: `https://github.com/tryTejasAI/elip-plugin/tree/main/plugins/elip-hiring`
 - Privacy URL: `https://tryelip.ai/privacy`
 - Support contact: `<support email>`
@@ -115,7 +114,7 @@ Cited from the review-criteria page and the directory policy (§ numbers are the
 
 - Every tool has a `title` and `readOnlyHint`/`destructiveHint`: stated as done. Portal flags any miss.
 - Tool names ≤64 characters (§5C): names are short; confirm in the Tools step.
-- Separate read and write tools; no catch-all request tool: Hiring has `hiring_read`, `hiring_act`, `hiring_irreversible` split by effect. Confirm none of them takes a freeform endpoint or method.
+- Separate read and write tools; no catch-all request tool: Hiring has one tool for each job, such as `find_people`, `update_candidate` and `send`. `ask_elip` takes a plain-language message; check that review accepts it.
 - Descriptions must describe, not instruct Claude, and match behavior (§2): `reply_to_elip`, `get_skill` and the skill text should be read once for instruction-style wording ("always call X").
 - OAuth 2.0 with trusted certificates (§5D) and Streamable HTTP (§5F): we meet both. Jobs host already returns the 401 + `resource_metadata` shape Claude needs. Its protected-resource document lists `authorization_servers: ["https://mcp.tryelip.ai/mcp"]`, which is the MCP URL itself; confirm that URL serves RFC 8414/OIDC discovery, because Claude uses only the first entry.
 - Actionable errors, no generic 500s; reasonable response size (§5A–B): to confirm by calling every tool.
@@ -123,7 +122,7 @@ Cited from the review-criteria page and the directory policy (§ numbers are the
 - No data collection beyond need; never read Claude memory, history or files (§1E, §1G): as stated; keep it true.
 - Privacy policy URL, verified support contact and docs (§3A–C): privacy URL exists. **Support email is a placeholder.** Docs are the GitHub plugin READMEs (a public page on tryelip.ai would be stronger).
 - Test account with sample data and at least three working example prompts (§3D–E): prompts above. **A seeded test account for each connector is needed** (a reviewer emails for it; no credentials in the portal).
-- Hiring is a high-risk area in Anthropic's usage policy (§1A–B, "other areas" language): may need human-in-the-loop and plain disclosure. The copy above says Elip prepares and a person decides; make sure the product matches.
+- Hiring is a high-risk area in Anthropic's usage policy (§1A–B, "other areas" language): may need human-in-the-loop and plain disclosure. The copy above says hiring decisions stay with the person; keep that true.
 - Unsupported: money transfer, AI image/video/audio generation: not applicable.
 - No advertising or sponsored content (§4C): not applicable.
 

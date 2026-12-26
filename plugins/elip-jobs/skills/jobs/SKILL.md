@@ -1,6 +1,6 @@
 ---
 name: jobs
-description: Search matched jobs & internships, inspect roles, and save or pass.
+description: Find jobs and internships with Elip, read them, save or pass.
 ---
 
 Focus on job discovery, matched decks, and saving or passing roles for the signed-in candidate.
