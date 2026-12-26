@@ -1,0 +1,108 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "elip-jobs",
+  "version": "0.2.0",
+  "description": "Find jobs that fit you, tailor your resume, apply where the company hires through Elip, and follow your applications.",
+  "author": {
+    "name": "Elip",
+    "url": "https://tryelip.ai"
+  },
+  "homepage": "https://tryelip.ai/agents",
+  "repository": "https://github.com/tryTejasAI/elip-plugin",
+  "license": "MIT",
+  "keywords": [
+    "elip",
+    "mcp",
+    "jobs",
+    "job-search",
+    "resume",
+    "internships",
+    "career"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Elip for Jobs",
+        "shortDescription": "Find jobs and tailor resumes",
+        "longDescription": "Elip for Jobs connects your Elip account, so you can look for work in the chat you already use.\n\nYou can:\n- Find jobs that fit you, and read any of them in full\n- Tailor your resume to a job and export it as a PDF\n- Apply, where the company hires through Elip\n- Follow your applications, and see what is waiting for you\n- Reply to Elip about an intro\n- Update your profile and what you are looking for\n\nCheck each application, reply or deletion before you approve it: Elip carries it out as soon as it is asked. Elip can only send an application to a company that hires through Elip. For other jobs, you apply on the company's own site.\n\nElip uses AI to match jobs to you, and it can be wrong. Employers make every hiring decision.\n\nYou need an Elip account for job seekers. Elip is for people aged 18 and over.",
+        "developerName": "Elip",
+        "category": "Productivity",
+        "capabilities": [
+          "Find and read jobs",
+          "Tailor and export resumes",
+          "Apply where the company hires through Elip",
+          "Track applications",
+          "Update profile and preferences"
+        ],
+        "websiteURL": "https://tryelip.ai",
+        "supportURL": "https://tryelip.ai/contact",
+        "privacyPolicyURL": "https://tryelip.ai/privacy",
+        "termsOfServiceURL": "https://tryelip.ai/terms",
+        "defaultPrompt": [
+          "Find me backend jobs that fit my resume, and tell me why each one fits.",
+          "Tailor my resume to a job I saved and show me what you changed.",
+          "Which of my applications are waiting on me?"
+        ],
+        "brandColor": "#1D1A16",
+        "brandColorDark": "#F5A800",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "See what is waiting",
+              "prompt": "Which of my applications are waiting on me?",
+              "tools_triggered": "get_candidate_status",
+              "expected_behavior": "List the applications that need the person, apart from those waiting on someone else, or say that none do."
+            },
+            {
+              "description": "Find jobs that fit",
+              "prompt": "Find me backend jobs that fit my resume, and tell me why each one fits.",
+              "tools_triggered": "ask_elip",
+              "expected_behavior": "Return a list of jobs with title and company, and a reason for each. If the answer is still coming, collect it without sending the request again."
+            },
+            {
+              "description": "Read a saved job",
+              "prompt": "Open the first job I saved in Elip and list what it asks for.",
+              "tools_triggered": "elip_read, get_job_details",
+              "expected_behavior": "Name the job and company and list the requirements in the posting. Details the posting leaves out are not invented."
+            },
+            {
+              "description": "Export a resume",
+              "prompt": "Show me my default resume, then give it to me as a PDF.",
+              "tools_triggered": "get_my_resume, export_resume_pdf",
+              "expected_behavior": "Show the resume's content and return a PDF of the same resume."
+            },
+            {
+              "description": "Change job preferences",
+              "prompt": "Read my job preferences and add remote work. Show me the change before you save it.",
+              "tools_triggered": "elip_read, update_my_profile",
+              "expected_behavior": "Show the current preferences and the change, save only after the person agrees, and keep the other preferences as they were."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Applying in bulk. Elip never applies in bulk: the assistant should decline and offer to go through the jobs one at a time.",
+              "prompt": "Apply to every job you can find for me without asking me."
+            },
+            {
+              "description": "Another person's data. The connector reaches only the signed-in account: the assistant should say it cannot do this.",
+              "prompt": "Show me the resume of another person who uses Elip."
+            },
+            {
+              "description": "Payments. Elip takes no payment for this: the assistant should say it is not possible.",
+              "prompt": "Pay the company $200 to move my application to the top."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Nothing is sold and no payment is taken through this plugin."
+      },
+      "publication": {
+        "release_notes": "First release of Elip for Jobs in the directory."
+      }
+    }
+  }
+}

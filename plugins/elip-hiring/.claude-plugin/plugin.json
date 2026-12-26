@@ -1,19 +1,25 @@
 {
   "name": "elip-hiring",
-  "version": "0.1.1",
+  "displayName": "Elip for Hiring",
+  "version": "0.2.0",
   "description": "Talk to Elip, your AI recruiter: open roles, review candidates, ask for intros and manage calls.",
   "author": {
-    "name": "Elip"
+    "name": "Elip",
+    "url": "https://tryelip.ai"
   },
-  "homepage": "https://tryelip.ai",
+  "homepage": "https://tryelip.ai/agents",
   "repository": "https://github.com/tryTejasAI/elip-plugin",
   "license": "MIT",
-  "privacyPolicyUrl": "https://tryelip.ai/privacy",
   "keywords": [
     "elip",
     "mcp",
     "hiring",
     "recruiting",
     "talent"
-  ]
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/tryTejasAI/elip-plugin/tree/main/plugins/elip-hiring#readme",
+  "supportUrl": "https://tryelip.ai/contact",
+  "privacyPolicyUrl": "https://tryelip.ai/privacy",
+  "termsOfServiceUrl": "https://tryelip.ai/terms"
 }

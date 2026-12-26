@@ -1,6 +1,6 @@
 ---
 name: inbox
-description: See what needs you in Elip for Hiring and answer it.
+description: See what needs you in Elip for Hiring and answer it. Use when the hirer wants to answer what is waiting.
 ---
 
 Call `overview` to see what is waiting on the hirer.

@@ -1,14 +1,15 @@
 {
   "name": "elip-jobs",
-  "version": "0.1.1",
-  "description": "Find jobs that fit you, tailor your resume and track your applications with Elip.",
+  "displayName": "Elip for Jobs",
+  "version": "0.2.0",
+  "description": "Find jobs that fit you, tailor your resume, apply where the company hires through Elip, and follow your applications.",
   "author": {
-    "name": "Elip"
+    "name": "Elip",
+    "url": "https://tryelip.ai"
   },
-  "homepage": "https://tryelip.ai",
+  "homepage": "https://tryelip.ai/agents",
   "repository": "https://github.com/tryTejasAI/elip-plugin",
   "license": "MIT",
-  "privacyPolicyUrl": "https://tryelip.ai/privacy",
   "keywords": [
     "elip",
     "mcp",
@@ -17,5 +18,10 @@
     "resume",
     "internships",
     "career"
-  ]
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/tryTejasAI/elip-plugin/tree/main/plugins/elip-jobs#readme",
+  "supportUrl": "https://tryelip.ai/contact",
+  "privacyPolicyUrl": "https://tryelip.ai/privacy",
+  "termsOfServiceUrl": "https://tryelip.ai/terms"
 }
