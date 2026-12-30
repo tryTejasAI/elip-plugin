@@ -71,10 +71,22 @@ Work with [Elip](https://tryelip.ai), your AI recruiter, in the chat you already
 
 **Try asking:**
 
+<<<<<<< HEAD
 - "Set up a role for a support lead. Here is the job description."
 - "Who are the strongest people for my designer role, and what is missing in each?"
 - "Draft an intro to the first one. I want to read it before it goes."
 - "What needs me today?"
+=======
+#### Hermes Agent
+
+```bash
+hermes mcp add elip-jobs --url https://mcp.tryelip.ai/mcp --auth oauth
+```
+
+This adds the Jobs connector. Complete the browser sign-in, then start a new session or run `/reload mcp`.
+
+#### Claude.ai, Claude Desktop, ChatGPT
+>>>>>>> d1300fe (docs: add Hermes Agent MCP install commands (#3))
 
 **What happens at once, and what waits.** What writes to a candidate waits for your yes, and so does publishing, closing or changing a live role. The rest happens at once: look-ups, drafts, notes, a person's stage unless it is a pass, your call hours and days you keep free. A live role's new pay or place also goes at once and shows publicly.
 
@@ -111,6 +123,7 @@ Use the address of your connector from the table at the top.
 - **Claude on the web and desktop:** open [Connectors](https://claude.ai/customize/connectors), select **Add**, then **Add custom connector**, and paste the address. On Team and Enterprise plans, an owner adds it first.
 - **ChatGPT:** open [Plugins](https://chatgpt.com/plugins), select the plus button, then **Add custom MCP server**. Paste the address and choose OAuth. Your workspace may not allow this.
 - **Cursor and VS Code:** copy the set-up from [Elip for Jobs](./plugins/elip-jobs/README.md#cursor) or [Elip for Hiring](./plugins/elip-hiring/README.md#cursor).
+- **Hermes Agent:** copy the `hermes mcp add` command from [Elip for Jobs](./plugins/elip-jobs/README.md#hermes-agent) or [Elip for Hiring](./plugins/elip-hiring/README.md#hermes-agent).
 - **Any other app:** look for "custom connector" or "MCP server" in its settings. The app needs to support Streamable HTTP and OAuth sign-in.
 
 ## Sign in

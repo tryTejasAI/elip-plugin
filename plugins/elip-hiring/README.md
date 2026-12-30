@@ -75,6 +75,14 @@ Add this to `~/.cursor/mcp.json`:
 code --add-mcp '{"name":"elip-hiring","type":"http","url":"https://hiring.mcp.tryelip.ai/mcp"}'
 ```
 
+### Hermes Agent
+
+```bash
+hermes mcp add elip-hiring --url https://hiring.mcp.tryelip.ai/mcp --auth oauth
+```
+
+This adds the connector. Complete the browser sign-in, then start a new session or run `/reload mcp`.
+
 ### Any other app
 
 Look for "custom connector" or "MCP server" in its settings and paste `https://hiring.mcp.tryelip.ai/mcp`. The app needs to support Streamable HTTP and OAuth sign-in.
